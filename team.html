@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DNG Technologies | Team</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg: #1A1A1D;
+      --surface: #222226;
+      --ink: #F2F2F4;
+      --ink-muted: #98989D;
+      --line: rgba(78, 78, 80, 0.55);
+      --line-strong: rgba(111, 34, 50, 0.85);
+      --accent: #C3073F;
+      --accent-mid: #950740;
+      --accent-deep: #6F2232;
+      --grain-opacity: 0.04;
+    }
+
+    html.paper {
+      --bg: #F4F2F0;
+      --surface: #EAE6E4;
+      --ink: #1A1A1D;
+      --ink-muted: #4E4E50;
+      --line: rgba(78, 78, 80, 0.25);
+      --line-strong: rgba(149, 7, 64, 0.48);
+      --accent: #C3073F;
+      --accent-mid: #950740;
+      --accent-deep: #6F2232;
+      --grain-opacity: 0.03;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-editorial { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; }
+    .font-mono-meta { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    .border-hairline { border-color: var(--line); }
+    .text-muted { color: var(--ink-muted); }
+    .text-accent { color: var(--accent); }
+    .bg-surface { background-color: var(--surface); }
+    .bg-accent-grad { background: linear-gradient(90deg, #6F2232, #950740, #C3073F); }
+
+    /* Film Grain */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Masked Hero Reveal */
+    .line-mask { overflow: hidden; display: block; }
+    .line-inner {
+      display: block;
+      transform: translateY(110%);
+      animation: lineRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .line-delay-2 { animation-delay: 0.14s; }
+    @keyframes lineRise { to { transform: translateY(0%); } }
+
+    /* Card Animation */
+    .member-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.35s ease;
+    }
+    .member-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 45px rgba(111, 34, 50, 0.25);
+    }
+
+    .member-avatar-wrap {
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      transition: border-color 0.3s ease;
+    }
+    .member-card:hover .member-avatar-wrap { border-color: var(--accent); }
+    .member-card:hover .member-avatar-wrap img { transform: scale(1.05); }
+    .member-avatar-wrap img {
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Drawer */
+    .drawer-backdrop { background: rgba(10, 10, 12, 0.72); backdrop-filter: blur(6px); }
+    .drawer-panel {
+      background: var(--bg);
+      border-left: 1px solid var(--line-strong);
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drawer-open .drawer-panel { transform: translateX(0); }
+
+    /* Reveal stagger */
+    .stagger-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#C3073F] selection:text-white">
+  <div class="film-grain"></div>
+
+  <!-- Minimal Standalone Header -->
+  <header class="fixed top-0 inset-x-0 z-40 border-b border-hairline" style="background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(12px);">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="images/dng-logo.png" alt="DNG Technologies Logo"
+               class="h-11 w-auto object-contain" />
+          <div class="leading-tight">
+            <span class="block text-sm sm:text-base font-bold tracking-tight group-hover:text-accent transition-colors">
+              DNG Technologies<span class="text-accent">.</span>
+            </span>
+            <span class="hidden sm:block font-mono-meta text-[10px] text-muted uppercase tracking-widest">
+              Team Directory
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="font-mono-meta text-[11px] uppercase tracking-wider px-3 py-1.5 border border-hairline text-muted hover:border-[#C3073F] hover:text-accent transition-colors">
+          ← My Portfolio
+        </a>
+        <button type="button" id="theme-switch" aria-label="Toggle theme"
+          class="font-mono-meta text-[11px] uppercase tracking-wider px-2.5 py-1.5 border border-hairline hover:border-[#C3073F] transition-colors cursor-pointer">
+          paper
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 pt-24 pb-20 max-w-7xl w-full mx-auto px-5 sm:px-8">
+    <!-- Hero Heading -->
+    <div class="border-b border-hairline pb-10 mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div class="space-y-3">
+        <p class="font-mono-meta text-[11px] uppercase tracking-widest text-accent flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#C3073F] animate-pulse"></span>
+          <span>DNG Technologies · Team</span>
+        </p>
+        <h1 class="text-[clamp(2.6rem,6.5vw,5.4rem)] leading-[0.95] tracking-[-0.04em] font-bold">
+          <span class="line-mask"><span class="line-inner">meet the</span></span>
+          <span class="line-mask"><span class="line-inner line-delay-2"><span class="font-serif-editorial font-normal text-accent">team</span><span class="text-accent">.</span></span></span>
+        </h1>
+      </div>
+
+      <div class="max-w-md space-y-3">
+        <p class="text-sm sm:text-base text-muted leading-relaxed">
+          A dedicated standalone directory for our 4-member team and their personal portfolios. Click <span class="text-[var(--ink)] font-medium">Edit</span> on any card to update names, roles, bios, or portfolio links.
+        </p>
+        <div class="flex items-center gap-3">
+          <button type="button" id="reset-team-btn"
+            class="font-mono-meta text-[11px] uppercase tracking-wider text-muted hover:text-accent underline cursor-pointer">
+            Reset Placeholders
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-Member Team Grid -->
+    <div id="team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </main>
+
+  <footer class="border-t border-hairline py-6 px-5 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 font-mono-meta text-[11px] text-muted">
+      <span>© 2026 DNG Technologies. All Rights Reserved.</span>
+      <span>Standalone Page — team.html</span>
+    </div>
+  </footer>
+
+  <!-- Edit Member Slide-Over Drawer -->
+  <div id="edit-drawer" class="fixed inset-0 z-[75] hidden">
+    <div id="edit-backdrop" class="drawer-backdrop absolute inset-0"></div>
+    <aside class="drawer-panel absolute top-0 right-0 h-full w-full max-w-md overflow-y-auto p-6 sm:p-8 flex flex-col gap-6">
+      <div class="flex items-center justify-between border-b border-hairline pb-4">
+        <span id="drawer-title" class="font-mono-meta text-xs uppercase tracking-widest text-accent">Edit Member</span>
+        <button type="button" id="close-drawer" aria-label="Close editor"
+          class="p-2 border border-hairline hover:border-[#C3073F] hover:text-accent cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="member-form" class="space-y-4">
+        <input type="hidden" id="m-id" />
+        <div>
+          <label for="m-name" class="block font-mono-meta text-[11px] uppercase tracking-wider text-muted mb-1.5">Full Name</label>
+          <input id="m-name" type="text" required placeholder="Full Name"
+            class="w-full px-3.5 py-2.5 text-sm border border-hairline bg-surface focus:outline-none focus:border-[#C3073F]" />
+        </div>
+        <div>
+          <label for="m-role" class="block font-mono-meta text-[11px] uppercase tracking-wider text-muted mb-1.5">Role / Title</label>
+          <input id="m-role" type="text" required placeholder="e.g. Backend Developer"
+            class="w-full px-3.5 py-2.5 text-sm border border-hairline bg-surface focus:outline-none focus:border-[#C3073F]" />
+        </div>
+        <div>
+          <label for="m-bio" class="block font-mono-meta text-[11px] uppercase tracking-wider text-muted mb-1.5">Short Bio</label>
+          <textarea id="m-bio" rows="3" placeholder="What they build..."
+            class="w-full px-3.5 py-2.5 text-sm border border-hairline bg-surface focus:outline-none focus:border-[#C3073F] resize-none"></textarea>
+        </div>
+        <div>
+          <label for="m-tag" class="block font-mono-meta text-[11px] uppercase tracking-wider text-muted mb-1.5">Focus Tag</label>
+          <input id="m-tag" type="text" placeholder="e.g. React / Node.js"
+            class="w-full px-3.5 py-2.5 text-sm border border-hairline bg-surface focus:outline-none focus:border-[#C3073F]" />
+        </div>
+        <div>
+          <label for="m-url" class="block font-mono-meta text-[11px] uppercase tracking-wider text-muted mb-1.5">Portfolio URL</label>
+          <input id="m-url" type="url" placeholder="https://example.com"
+            class="w-full px-3.5 py-2.5 text-sm border border-hairline bg-surface focus:outline-none focus:border-[#C3073F]" />
+        </div>
+        <button type="submit"
+          class="w-full py-3 font-mono-meta text-xs uppercase tracking-wider bg-accent-grad text-white hover:opacity-90 transition-opacity cursor-pointer">
+          Save Changes
+        </button>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] px-4 py-2 font-mono-meta text-[11px] uppercase tracking-wider bg-[#C3073F] text-white opacity-0 pointer-events-none transition-opacity duration-200 max-w-[90vw] text-center"></div>
+
+  <script>
+    const ADITYA_PHOTO = 'images/profile.jpeg';
+
+    const DEFAULT_MEMBERS = [
+      {
+        id: 1,
+        name: 'Aditya Dahotre',
+        role: 'Full Stack Developer',
+        bio: 'MCA student & Python developer experienced with Flask, REST APIs, OOP, and MySQL/Oracle SQL backends.',
+        tag: 'Python · Flask',
+        portfolioUrl: 'index.html',
+        isOwner: true,
+        image: ADITYA_PHOTO
+      },
+      {
+        id: 2,
+        name: 'Team Member 2',
+        role: 'Role / Specialization',
+        bio: 'Click Edit to add teammate name, bio, skills, and personal portfolio link.',
+        tag: 'Slot 02',
+        portfolioUrl: '',
+        isOwner: false,
+        image: ''
+      },
+      {
+        id: 3,
+        name: 'Team Member 3',
+        role: 'Role / Specialization',
+        bio: 'Click Edit to add teammate name, bio, skills, and personal portfolio link.',
+        tag: 'Slot 03',
+        portfolioUrl: '',
+        isOwner: false,
+        image: ''
+      },
+      {
+        id: 4,
+        name: 'Team Member 4',
+        role: 'Role / Specialization',
+        bio: 'Click Edit to add teammate name, bio, skills, and personal portfolio link.',
+        tag: 'Slot 04',
+        portfolioUrl: '',
+        isOwner: false,
+        image: ''
+      }
+    ];
+
+    function loadMembers() {
+      try {
+        const raw = localStorage.getItem('collective_team_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length === 4) {
+            parsed[0].image = ADITYA_PHOTO;
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return DEFAULT_MEMBERS.map(m => ({ ...m }));
+    }
+    let members = loadMembers();
+
+    function saveMembers() {
+      try { localStorage.setItem('collective_team_v1', JSON.stringify(members)); } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      t.classList.add('opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0');
+        t.classList.remove('opacity-100');
+      }, 2400);
+    }
+
+    // Theme toggle
+    const themeSwitch = document.getElementById('theme-switch');
+    function setTheme(mode) {
+      if (mode === 'paper') {
+        document.documentElement.classList.add('paper');
+        themeSwitch.textContent = 'dark';
+      } else {
+        document.documentElement.classList.remove('paper');
+        themeSwitch.textContent = 'paper';
+      }
+      try { localStorage.setItem('team_theme', mode); } catch (e) {}
+    }
+    try { setTheme(localStorage.getItem('team_theme') || 'dark'); } catch (e) { setTheme('dark'); }
+    themeSwitch.addEventListener('click', () => {
+      setTheme(document.documentElement.classList.contains('paper') ? 'dark' : 'paper');
+    });
+
+    function renderGrid() {
+      const grid = document.getElementById('team-grid');
+      grid.innerHTML = members.map((m, i) => {
+        const initials = (m.name || 'TM').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+        const media = m.image
+          ? `<div class="member-avatar-wrap aspect-[4/4.2] w-full"><img src="${m.image}" alt="${m.name}" class="w-full h-full object-cover object-top" /></div>`
+          : `<div class="member-avatar-wrap aspect-[4/4.2] w-full bg-[#6F2232]/20 flex flex-col items-center justify-center gap-2">
+               <span class="font-mono-meta text-4xl font-bold text-accent">${initials}</span>
+               <span class="font-mono-meta text-[10px] uppercase tracking-widest text-muted">Member 0${i + 1}</span>
+             </div>`;
+        const cta = m.isOwner
+          ? `<a href="${m.portfolioUrl || 'index.html'}" class="inline-flex items-center gap-1.5 font-mono-meta text-[11px] uppercase tracking-wider text-accent hover:underline">
+               <span>Open Portfolio</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+             </a>`
+          : (m.portfolioUrl
+              ? `<a href="${m.portfolioUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono-meta text-[11px] uppercase tracking-wider text-accent hover:underline">
+                   <span>Open Portfolio</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                 </a>`
+              : `<button type="button" data-edit="${m.id}" class="edit-btn inline-flex items-center gap-1.5 font-mono-meta text-[11px] uppercase tracking-wider text-muted hover:text-accent cursor-pointer">
+                   <span>Add Portfolio</span><i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                 </button>`);
+
+        return `
+          <article class="member-card stagger-in flex flex-col" style="animation-delay: ${0.08 * i}s">
+            ${media}
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h2 class="text-lg font-bold tracking-tight">${m.name}</h2>
+                    <p class="font-mono-meta text-[11px] uppercase tracking-wider text-accent mt-0.5">${m.role}</p>
+                  </div>
+                  <button type="button" data-edit="${m.id}" aria-label="Edit ${m.name}"
+                    class="edit-btn p-1.5 border border-hairline text-muted hover:border-[#C3073F] hover:text-accent cursor-pointer shrink-0">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">${m.bio}</p>
+              </div>
+              <div class="pt-4 border-t border-hairline flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 font-mono-meta text-[10px] uppercase tracking-wider border border-hairline text-muted truncate">${m.tag}</span>
+                ${cta}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+      grid.querySelectorAll('.edit-btn').forEach(btn => {
+        btn.addEventListener('click', () => openDrawer(Number(btn.dataset.edit)));
+      });
+    }
+
+    // Drawer Controls
+    const drawer = document.getElementById('edit-drawer');
+    function openDrawer(id) {
+      const m = members.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('drawer-title').textContent = `Edit Member 0${id}`;
+      document.getElementById('m-id').value = id;
+      document.getElementById('m-name').value = m.name;
+      document.getElementById('m-role').value = m.role;
+      document.getElementById('m-bio').value = m.bio;
+      document.getElementById('m-tag').value = m.tag;
+      document.getElementById('m-url').value = m.portfolioUrl;
+      drawer.classList.remove('hidden');
+      requestAnimationFrame(() => drawer.classList.add('drawer-open'));
+    }
+    function closeDrawer() {
+      drawer.classList.remove('drawer-open');
+      setTimeout(() => drawer.classList.add('hidden'), 360);
+    }
+    document.getElementById('close-drawer').addEventListener('click', closeDrawer);
+    document.getElementById('edit-backdrop').addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+
+    document.getElementById('member-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = Number(document.getElementById('m-id').value);
+      const m = members.find(x => x.id === id);
+      if (!m) return;
+      m.name = document.getElementById('m-name').value.trim() || m.name;
+      m.role = document.getElementById('m-role').value.trim() || m.role;
+      m.bio = document.getElementById('m-bio').value.trim();
+      m.tag = document.getElementById('m-tag').value.trim() || 'Developer';
+      m.portfolioUrl = document.getElementById('m-url').value.trim();
+      saveMembers();
+      renderGrid();
+      closeDrawer();
+      showToast(`Saved ${m.name}`);
+    });
+
+    document.getElementById('reset-team-btn').addEventListener('click', () => {
+      members = DEFAULT_MEMBERS.map(m => ({ ...m }));
+      saveMembers();
+      renderGrid();
+      showToast('Team cards reset to defaults.');
+    });
+
+    renderGrid();
+  </script>
+</body>
+</html>

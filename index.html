@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aditya Dahotre | Digital Profile</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="selection:bg-[#C3073F] selection:text-white">
+  <div id="scroll-line"></div>
+  <div class="film-grain"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Minimal Fixed Header -->
+  <header class="fixed top-0 left-0 right-0 z-40 border-b border-hairline" style="background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(12px);">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-5">
+        <button type="button" data-nav="home" class="nav-link-btn text-lg sm:text-xl font-bold tracking-tight cursor-pointer interactive-target">
+          aditya<span class="text-accent">.</span>
+        </button>
+        <span id="live-clock" class="hidden md:inline-block font-mono-meta text-[11px] text-muted tracking-wider">
+          IST --:--:--
+        </span>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-muted">
+        <a href="#home" class="nav-item active-nav hover:text-[var(--ink)] interactive-target">Home</a>
+        <a href="#about" class="nav-item hover:text-[var(--ink)] interactive-target">About</a>
+        <a href="#experience" class="nav-item hover:text-[var(--ink)] interactive-target">Experience</a>
+        <a href="#skills" class="nav-item hover:text-[var(--ink)] interactive-target">Skills</a>
+        <a href="#projects" class="nav-item hover:text-[var(--ink)] interactive-target">Projects</a>
+        <a href="#contact" class="nav-item hover:text-[var(--ink)] interactive-target">Contact</a>
+        <a href="team.html" class="nav-item hover:text-[var(--ink)] interactive-target">Team</a>
+        <a href="#digital-card" class="nav-item text-accent interactive-target">Digital Card</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="theme-switch" aria-label="Toggle dark or paper theme"
+          class="font-mono-meta text-[11px] uppercase tracking-wider px-2.5 py-1 border border-hairline hover:border-[#C3073F] transition-colors cursor-pointer interactive-target">
+          paper
+        </button>
+        <button type="button" id="mobile-menu-btn" aria-label="Toggle menu"
+          class="md:hidden p-1.5 border border-hairline hover:border-[#C3073F] cursor-pointer">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-hairline px-5 py-4 space-y-2.5 text-sm" style="background: var(--bg);">
+      <a href="#home" class="mob-link block py-1 text-muted hover:text-accent">Home</a>
+      <a href="#about" class="mob-link block py-1 text-muted hover:text-accent">About</a>
+      <a href="#experience" class="mob-link block py-1 text-muted hover:text-accent">Experience</a>
+      <a href="#skills" class="mob-link block py-1 text-muted hover:text-accent">Skills</a>
+      <a href="#projects" class="mob-link block py-1 text-muted hover:text-accent">Projects</a>
+      <a href="#contact" class="mob-link block py-1 text-muted hover:text-accent">Contact</a>
+      <a href="team.html" class="mob-link block py-1 text-muted hover:text-accent">Team</a>
+      <a href="#digital-card" class="mob-link block py-1 text-accent">Digital Card</a>
+    </div>
+  </header>
+
+  <main class="pt-16">
+    <!-- ==================== HOME SECTION ==================== -->
+    <section id="home" class="max-w-7xl mx-auto px-5 sm:px-8 min-h-[calc(100vh-4rem)] flex flex-col justify-between py-12 sm:py-16">
+      <div class="flex items-center justify-between font-mono-meta text-[11px] uppercase tracking-widest text-muted">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-[#C3073F] animate-pulse"></span>
+          <span>HELLO, I'M</span>
+        </div>
+        <span>Maharashtra, India</span>
+      </div>
+
+      <div class="my-auto py-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <h1 class="text-[clamp(2.8rem,7.2vw,6.2rem)] leading-[0.95] tracking-[-0.04em] font-bold">
+            <span class="line-mask"><span class="line-inner line-delay-1">Aditya</span></span>
+            <span class="line-mask"><span class="line-inner line-delay-2">Dahotre<span class="text-accent">.</span></span></span>
+          </h1>
+
+          <p class="text-xl sm:text-2xl font-serif-editorial text-accent">
+            Full Stack Developer
+          </p>
+
+          <p class="text-sm sm:text-base text-muted leading-relaxed max-w-xl">
+            Motivated MCA student and aspiring Python Developer with a strong foundation in Object-Oriented Programming, relational databases, SQL and problem solving. Experienced in building full-stack Python applications with Flask, designing REST APIs and working with MySQL/Oracle SQL backends.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#contact"
+              class="interactive-target inline-flex items-center gap-2 px-5 py-3 text-xs font-mono-meta uppercase tracking-wider bg-accent-grad text-white hover:opacity-90 transition-opacity">
+              <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+              <span>Contact Me</span>
+            </a>
+            <a href="#about"
+              class="interactive-target inline-flex items-center gap-2 px-5 py-3 text-xs font-mono-meta uppercase tracking-wider border border-hairline hover:border-[#C3073F] transition-colors">
+              <i data-lucide="user" class="w-3.5 h-3.5 text-accent"></i>
+              <span>About Me</span>
+            </a>
+          </div>
+
+          <div class="flex items-center gap-5 pt-3 font-mono-meta text-xs uppercase tracking-wider text-muted">
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="interactive-target inline-flex items-center gap-1.5 hover:text-accent transition-colors">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="interactive-target inline-flex items-center gap-1.5 hover:text-accent transition-colors">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              <span>GitHub</span>
+            </a>
+            <a href="mailto:addityadahotre@gmail.com" class="interactive-target inline-flex items-center gap-1.5 hover:text-accent transition-colors">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span>Email</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Real Profile Portrait -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="portrait-frame w-full max-w-[340px] sm:max-w-[370px] aspect-[4/5]">
+            <img src="images/profile.jpeg"
+                 alt="Aditya Dahotre"
+                 class="w-full h-full object-cover object-top" />
+            <div class="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between font-mono-meta text-[10px] uppercase tracking-widest text-white/90">
+              <span>Aditya Dahotre</span>
+              <span>Digital Profile</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-end justify-between border-t border-hairline pt-5 font-mono-meta text-[11px] uppercase tracking-widest text-muted">
+        <a href="#about" class="interactive-target inline-flex items-center gap-2 hover:text-accent transition-colors">
+          <span>scroll</span>
+          <i data-lucide="arrow-down" class="w-3.5 h-3.5 animate-bounce"></i>
+        </a>
+        <span>MCA · Python · Full Stack</span>
+      </div>
+    </section>
+
+    <!-- Kinetic Skills Marquee -->
+    <section class="marquee-wrap border-y border-hairline py-3.5 overflow-hidden select-none bg-surface">
+      <div id="skills-marquee" class="marquee-track font-mono-meta text-xs uppercase tracking-[0.2em] text-muted"></div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section id="about" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-b border-hairline pb-16">
+        <div class="lg:col-span-4">
+          <p class="font-mono-meta text-[11px] uppercase tracking-widest text-accent mb-2">01 // Profile</p>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight">About <span class="font-serif-editorial font-normal">Me.</span></h2>
+        </div>
+        <div class="lg:col-span-8">
+          <div class="border border-hairline bg-surface p-7 sm:p-10">
+            <p class="text-base sm:text-lg leading-relaxed text-[var(--ink)]/90">
+              Hello! I am Aditya Dahotre, a developer interested in web development, application development and Python programming. I enjoy creating responsive websites, developing applications and building innovative digital solutions. I am passionate about learning new technologies and improving my software development skills.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE & EDUCATION ==================== -->
+    <section id="experience" class="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-16 reveal">
+      <div class="mb-12">
+        <p class="font-mono-meta text-[11px] uppercase tracking-widest text-accent mb-2">02 // Background</p>
+        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight">Work Experience <span class="font-serif-editorial font-normal text-accent">&amp;</span> Education.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Work Experience Card -->
+        <div class="border border-hairline bg-surface p-7 sm:p-9 space-y-5 hover:border-[#C3073F] transition-colors">
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-1">
+              <p class="font-mono-meta text-[11px] uppercase tracking-widest text-accent">Experience</p>
+              <h3 class="text-2xl font-bold">DNG Technologies</h3>
+              <p class="font-mono-meta text-xs text-muted">Python AIML - Intern</p>
+            </div>
+            <div class="w-10 h-10 border border-hairline flex items-center justify-center text-accent shrink-0">
+              <i data-lucide="briefcase" class="w-4 h-4"></i>
+            </div>
+          </div>
+
+          <p class="text-sm text-muted leading-relaxed">
+            Front-end and back-end developer working on different projects.
+          </p>
+
+          <ul class="space-y-2.5 pt-2 border-t border-hairline text-sm">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-accent mt-0.5 shrink-0"></i>
+              <span>Developing web applications and websites.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-accent mt-0.5 shrink-0"></i>
+              <span>Designing responsive websites.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-accent mt-0.5 shrink-0"></i>
+              <span>Developing front-end and back-end solutions.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Education Card -->
+        <div class="border border-hairline bg-surface p-7 sm:p-9 space-y-5 hover:border-[#C3073F] transition-colors">
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-1">
+              <p class="font-mono-meta text-[11px] uppercase tracking-widest text-accent">Academic</p>
+              <h3 class="text-2xl font-bold">Education</h3>
+            </div>
+            <div class="w-10 h-10 border border-hairline flex items-center justify-center text-accent shrink-0">
+              <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+            </div>
+          </div>
+
+          <div class="space-y-6 pt-2">
+            <div class="space-y-1">
+              <h4 class="text-base sm:text-lg font-semibold text-accent">Master of Computer Applications</h4>
+              <p class="text-sm text-muted">MCA - Vivekanand College, Kolhapur</p>
+            </div>
+            <div class="border-t border-hairline pt-5 space-y-1">
+              <h4 class="text-base sm:text-lg font-semibold text-accent">Bachelor of Computer Applications</h4>
+              <p class="text-sm text-muted">BCA - The New College Kolhapur.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TECHNICAL SKILLS ==================== -->
+    <section id="skills" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28 reveal">
+      <div class="mb-12">
+        <p class="font-mono-meta text-[11px] uppercase tracking-widest text-accent mb-2">03 // Capabilities</p>
+        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight">Technical <span class="font-serif-editorial font-normal">Skills.</span></h2>
+      </div>
+
+      <div id="skills-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- ==================== PROJECTS LEDGER ==================== -->
+    <section id="projects" class="max-w-7xl mx-auto px-5 sm:px-8 py-12 sm:py-20 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div>
+          <p class="font-mono-meta text-[11px] uppercase tracking-widest text-accent mb-2">04 // Index</p>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight">My <span class="font-serif-editorial font-normal">Projects.</span></h2>
+        </div>
+        <p class="font-mono-meta text-xs text-muted">Click any project to view details</p>
+      </div>
+
+      <div id="projects-ledger"></div>
+    </section>
+
+    <!-- ==================== CONTACT & DIGITAL CARD ==================== -->
+    <section id="contact" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Contact Details -->
+        <div class="lg:col-span-6 space-y-6">
+          <div>
+            <p class="font-mono-meta text-[11px] uppercase tracking-widest text-accent mb-2">05 // Connect</p>
+            <h2 class="text-3xl sm:text-5xl font-bold tracking-tight">Contact <span class="font-serif-editorial font-normal">Me.</span></h2>
+          </div>
+
+          <div class="border border-hairline bg-surface divide-y divide-[var(--line)]">
+            <a href="mailto:addityadahotre@gmail.com"
+               class="interactive-target flex items-center justify-between gap-4 p-5 hover:bg-[#6F2232]/20 transition-colors">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <i data-lucide="mail" class="w-4 h-4 text-accent shrink-0"></i>
+                <span class="text-sm sm:text-base truncate">addityadahotre@gmail.com</span>
+              </div>
+              <button type="button" id="copy-email-btn" class="font-mono-meta text-[11px] uppercase text-muted hover:text-accent cursor-pointer shrink-0">copy</button>
+            </a>
+
+            <a href="tel:+917020902276"
+               class="interactive-target flex items-center gap-3.5 p-5 hover:bg-[#6F2232]/20 transition-colors">
+              <i data-lucide="phone" class="w-4 h-4 text-accent shrink-0"></i>
+              <span class="text-sm sm:text-base">+91 7020902276</span>
+            </a>
+
+            <div class="flex items-center gap-3.5 p-5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-accent shrink-0"></i>
+              <span class="text-sm sm:text-base text-muted">Maharashtra, India</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Digital Card -->
+        <div id="digital-card" class="lg:col-span-6">
+          <div class="border border-[var(--line-strong)] bg-surface p-7 sm:p-9 text-center space-y-6">
+            <div class="space-y-2">
+              <p class="font-mono-meta text-[11px] uppercase tracking-widest text-accent">My Digital Card</p>
+              <h3 class="text-2xl sm:text-3xl font-bold">Aditya Dahotre</h3>
+              <p class="text-sm text-muted">Connect with me and save my contact details.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2.5">
+              <a href="https://wa.me/917020902276" target="_blank" rel="noopener noreferrer"
+                 class="interactive-target inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono-meta uppercase tracking-wider bg-[#1f8a55] text-white hover:opacity-90 transition-opacity">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                <span>WhatsApp</span>
+              </a>
+
+              <a href="mailto:addityadahotre@gmail.com"
+                 class="interactive-target inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono-meta uppercase tracking-wider bg-accent-grad text-white hover:opacity-90 transition-opacity">
+                <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                <span>Email Me</span>
+              </a>
+
+              <button type="button" id="save-vcard-btn"
+                class="interactive-target inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono-meta uppercase tracking-wider border border-hairline hover:border-[#C3073F] hover:text-accent transition-colors cursor-pointer">
+                <i data-lucide="contact-round" class="w-3.5 h-3.5"></i>
+                <span>Save Contact</span>
+              </button>
+            </div>
+
+            <div class="border-t border-hairline pt-6 space-y-3">
+              <h4 class="font-mono-meta text-xs uppercase tracking-widest text-muted">Scan My Digital Card</h4>
+              <div class="inline-block bg-white p-2.5 border border-hairline">
+                <img id="qrCode" src="" alt="Digital Card QR Code" width="150" height="150" class="w-[150px] h-[150px] block" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-hairline py-6 px-5 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 font-mono-meta text-[11px] text-muted">
+      <p>© 2026 Aditya Dahotre. All Rights Reserved.</p>
+      <p>aditya<span class="text-accent">.</span> — Digital Profile</p>
+    </div>
+  </footer>
+
+  <!-- Project Detail Slide-Over Drawer -->
+  <div id="project-drawer" class="fixed inset-0 z-[70] hidden">
+    <div id="drawer-backdrop" class="drawer-backdrop absolute inset-0"></div>
+    <aside class="drawer-panel absolute top-0 right-0 h-full w-full max-w-lg overflow-y-auto slim-scroll p-6 sm:p-10 flex flex-col gap-6">
+      <div class="flex items-center justify-between border-b border-hairline pb-4">
+        <span id="drawer-index" class="font-mono-meta text-xs uppercase tracking-widest text-accent">01</span>
+        <button type="button" id="close-drawer" aria-label="Close project details"
+          class="p-2 border border-hairline hover:border-[#C3073F] hover:text-accent cursor-pointer interactive-target">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="drawer-body" class="space-y-6"></div>
+    </aside>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] px-4 py-2 font-mono-meta text-[11px] uppercase tracking-wider bg-[#C3073F] text-white opacity-0 pointer-events-none transition-opacity duration-250 max-w-[90vw] text-center"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
